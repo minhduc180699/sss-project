@@ -1,0 +1,49 @@
+.connection-test-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.connection-test-container h2 {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+}
+
+.test-buttons {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 16px;
+}
+
+.test-result {
+  margin-top: 20px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.test-result h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.test-result pre {
+  background: #f1f3f4;
+  padding: 15px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

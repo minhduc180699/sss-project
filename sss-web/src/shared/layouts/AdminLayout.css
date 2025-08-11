@@ -1,0 +1,25 @@
+/* Admin Layout Styles - Full width layout for admin pages */
+
+.admin-layout {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.admin-content {
+  padding-top: 60px; /* Space for fixed navbar */
+  min-height: calc(100vh - 60px);
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .admin-content {
+    padding-top: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-content {
+    padding-top: 70px;
+  }
+}

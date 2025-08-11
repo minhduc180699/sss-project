@@ -1,0 +1,192 @@
+.rich-text-editor {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.rich-text-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.rich-text-toolbar .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  color: #374151;
+  padding: 0;
+}
+
+.rich-text-toolbar .btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.rich-text-toolbar .btn.is-active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.rich-text-toolbar .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 24px;
+  background: #d1d5db;
+  margin: 0 4px;
+}
+
+.rich-text-content-wrapper {
+  min-height: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.rich-text-content {
+  padding: 16px;
+  outline: none;
+  min-height: 200px;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.rich-text-content:empty:before {
+  content: attr(placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Content styling */
+.rich-text-content h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 0.67em 0;
+  color: #111827;
+}
+
+.rich-text-content h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 0.83em 0;
+  color: #111827;
+}
+
+.rich-text-content h3 {
+  font-size: 1.17em;
+  font-weight: 600;
+  margin: 1em 0;
+  color: #111827;
+}
+
+.rich-text-content p {
+  margin: 0.5em 0;
+}
+
+.rich-text-content ul,
+.rich-text-content ol {
+  margin: 0.5em 0;
+  padding-left: 2em;
+}
+
+.rich-text-content li {
+  margin: 0.25em 0;
+}
+
+.rich-text-content blockquote {
+  border-left: 4px solid #3b82f6;
+  margin: 1em 0;
+  padding-left: 1em;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.rich-text-content pre {
+  background: #f3f4f6;
+  border-radius: 4px;
+  padding: 1em;
+  margin: 1em 0;
+  overflow-x: auto;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+}
+
+.rich-text-content code {
+  background: #f3f4f6;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+}
+
+.rich-text-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.rich-text-link {
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.rich-text-link:hover {
+  color: #2563eb;
+}
+
+.rich-text-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0.5em 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rich-text-toolbar {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+  
+  .rich-text-toolbar .btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .rich-text-content {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  .rich-text-content h1 {
+    font-size: 1.5em;
+  }
+  
+  .rich-text-content h2 {
+    font-size: 1.25em;
+  }
+  
+  .rich-text-content h3 {
+    font-size: 1.1em;
+  }
+}

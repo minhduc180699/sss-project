@@ -1,0 +1,185 @@
+type Post {
+  id: ID!
+  authorId: String!
+  authorName: String
+  authorAvatar: String
+  title: String!
+  content: String!
+  postType: PostType!
+  status: PostStatus!
+  
+  # Media content
+  imageUrls: [String]
+  videoUrls: [String]
+  thumbnailUrl: String
+  
+  # Engagement metrics
+  likeCount: Int!
+  commentCount: Int!
+  shareCount: Int!
+  viewCount: Int!
+  
+  # Poll data
+  pollOptions: [PollOption]
+  pollEndTime: DateTime
+  
+  # Event data
+  eventStartTime: DateTime
+  eventEndTime: DateTime
+  eventLocation: String
+  
+  # Privacy and visibility
+  isPublic: Boolean!
+  allowedViewers: [String]
+  tags: [String]
+  
+  # Metadata
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  publishedAt: DateTime
+  createdBy: String
+  updatedBy: String
+  
+  # Moderation
+  isModerated: Boolean!
+  moderatorId: String
+  moderationNote: String
+  moderatedAt: DateTime
+}
+
+type PollOption {
+  id: String!
+  text: String!
+  voteCount: Int!
+  imageUrl: String
+}
+
+enum PostType {
+  TEXT
+  IMAGE
+  VIDEO
+  POLL
+  STORY
+  ANNOUNCEMENT
+  EVENT
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+  DELETED
+  PENDING
+  REJECTED
+}
+
+input CreatePostInput {
+  authorId: String!
+  authorName: String
+  authorAvatar: String
+  title: String!
+  content: String!
+  postType: PostType!
+  
+  # Media content
+  imageUrls: [String]
+  videoUrls: [String]
+  thumbnailUrl: String
+  
+  # Poll data
+  pollOptions: [PollOptionInput]
+  pollEndTime: DateTime
+  
+  # Event data
+  eventStartTime: DateTime
+  eventEndTime: DateTime
+  eventLocation: String
+  
+  # Privacy and visibility
+  isPublic: Boolean = true
+  allowedViewers: [String]
+  tags: [String]
+}
+
+input PollOptionInput {
+  text: String!
+  imageUrl: String
+}
+
+input UpdatePostInput {
+  title: String
+  content: String
+  postType: PostType
+  
+  # Media content
+  imageUrls: [String]
+  videoUrls: [String]
+  thumbnailUrl: String
+  
+  # Poll data
+  pollOptions: [PollOptionInput]
+  pollEndTime: DateTime
+  
+  # Event data
+  eventStartTime: DateTime
+  eventEndTime: DateTime
+  eventLocation: String
+  
+  # Privacy and visibility
+  isPublic: Boolean
+  allowedViewers: [String]
+  tags: [String]
+}
+
+type PostConnection {
+  posts: [Post!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type Query {
+  post(id: ID!): Post
+  posts(
+    authorId: String
+    status: PostStatus
+    postType: PostType
+    tags: [String]
+    keyword: String
+    limit: Int = 20
+    offset: Int = 0
+  ): PostConnection!
+  
+  publishedPosts(
+    authorId: String
+    limit: Int = 20
+    offset: Int = 0
+  ): PostConnection!
+  
+  searchPosts(
+    keyword: String!
+    limit: Int = 20
+    offset: Int = 0
+  ): PostConnection!
+  
+  postsByTags(
+    tags: [String!]!
+    limit: Int = 20
+    offset: Int = 0
+  ): PostConnection!
+  
+  postCount(authorId: String, status: PostStatus): Int!
+}
+
+type Mutation {
+  createPost(input: CreatePostInput!): Post!
+  updatePost(id: ID!, input: UpdatePostInput!): Post!
+  publishPost(id: ID!): Post!
+  archivePost(id: ID!): Post!
+  deletePost(id: ID!): Post!
+  likePost(id: ID!): Post!
+  unlikePost(id: ID!): Post!
+  incrementViewCount(id: ID!): Post!
+}
+
+scalar DateTime
